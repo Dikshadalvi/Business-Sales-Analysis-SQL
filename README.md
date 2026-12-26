@@ -39,12 +39,13 @@ Business-Sales-Analysis-SQL/
 │   ├── 06_joins_analysis.sql
 │   └── 07_advanced_business_insights.sql
 ├── documentation/
-│   ├── business_insights.md             # Findings & recommendations from query outputs
-│   ├── data_dictionary.md               # Full table, column, and constraint reference
-│   ├── mysql_workbench_execution_guide.md # Step-by-step MySQL Workbench setup & run guide
-│   └── testing_checklist.md             # Pre-flight & live MySQL 8.0 verification checklist
+│   ├── business_insights.md
+│   ├── data_dictionary.md
+│   ├── mysql_workbench_execution_guide.md
+│   └── testing_checklist.md
 ├── screenshots/
-│   └── README.md                    # Guide for adding MySQL Workbench screenshots
+│   ├── README.md
+│   └── MySQL Workbench execution screenshots
 ├── .gitignore
 └── README.md
 ```
@@ -113,16 +114,21 @@ For full column definitions, constraints, and business formulas, see [documentat
 ### Option A: MySQL Command-Line Client (`mysql`)
 
 1. Clone or open the repository folder:
+
    ```bash
    cd Business-Sales-Analysis-SQL
    ```
+
 2. Run the setup and seed scripts in order (`01` through `03`):
+
    ```bash
    mysql -u root -p < sql/01_create_database.sql
    mysql -u root -p < sql/02_create_tables.sql
    mysql -u root -p < sql/03_insert_sample_data.sql
    ```
+
 3. Run the analytical scripts (`04` through `07`):
+
    ```bash
    mysql -u root -p < sql/04_basic_analysis.sql
    mysql -u root -p < sql/05_aggregate_analysis.sql
@@ -136,9 +142,9 @@ For full column definitions, constraints, and business formulas, see [documentat
 2. Open and execute `sql/01_create_database.sql` (click the lightning-bolt **Execute** button).
 3. Open and execute `sql/02_create_tables.sql`, then refresh the Schemas panel to confirm all 4 tables appear under `business_sales_db`.
 4. Open and execute `sql/03_insert_sample_data.sql` to load the `36` customers, `18` products, `60` orders, and `165` order items.
-5. Open and run `04_basic_analysis.sql` through `07_advanced_business_insights.sql` query-by-query or as full scripts to inspect each result grid.
+5. Open and run `04_basic_analysis.sql` through `07_advanced_business_insights.sql` to inspect the result grids.
 
-For detailed screenshots/EER diagram steps and troubleshooting, see [documentation/mysql_workbench_execution_guide.md](documentation/mysql_workbench_execution_guide.md) and [documentation/testing_checklist.md](documentation/testing_checklist.md).
+For detailed MySQL Workbench instructions and troubleshooting, see [documentation/mysql_workbench_execution_guide.md](documentation/mysql_workbench_execution_guide.md) and [documentation/testing_checklist.md](documentation/testing_checklist.md).
 
 > **Note on `datasets/*.csv`:** The CSV files in `datasets/` mirror `03_insert_sample_data.sql` row-for-row for portability (e.g., if you prefer importing via MySQL Workbench Table Data Import Wizard or loading into BI tools like Power BI / Tableau).
 
@@ -199,9 +205,9 @@ ORDER BY c.signup_date ASC;
 
 ## Key Highlights
 
-- **Total Net Revenue:** **\$63,775.20** across **57 valid orders** (3 cancelled out of 60 total), generating **\$23,863.20** in gross profit (**37.42%** margin) and an **AOV of \$1,118.86**.
-- **Top Category & Product:** **Electronics** leads with **\$30,599.65** (47.98% of revenue), led by **ProBook 15 Business Laptop** (**\$16,546.20**).
-- **Top Region & Peak Month:** **East** leads regional sales (**\$18,802.70**), while **November 2025** was the strongest month (**\$9,757.35**, +100.81% MoM).
+- **Total Net Revenue:** **$63,775.20** across **57 valid orders** (3 cancelled out of 60 total), generating **$23,863.20** in gross profit (**37.42%** margin) and an **AOV of $1,118.86**.
+- **Top Category & Product:** **Electronics** leads with **$30,599.65** (47.98% of revenue), led by **ProBook 15 Business Laptop** (**$16,546.20**).
+- **Top Region & Peak Month:** **East** leads regional sales (**$18,802.70**), while **November 2025** was the strongest month (**$9,757.35**, +100.81% MoM).
 - **Untapped Opportunity:** **9 customers** (including 5 in East) have placed zero orders, and **Anti-Fatigue Standing Mat** has **0 units sold** despite strong standing desk demand.
 
 Full quantitative findings and recommendations are documented in [documentation/business_insights.md](documentation/business_insights.md).
@@ -211,4 +217,4 @@ Full quantitative findings and recommendations are documented in [documentation/
 ## Validation Status
 
 - **Verified:** Relational schema integrity, foreign keys, `CHECK` constraints, chronological date rules, and all 10 business question outputs were verified programmatically using an in-memory SQLite relational cross-check over the exact dataset.
-- **Pending Local Run:** A live MySQL 8.0 server was not present in the authoring environment, so the `.sql` scripts have **not yet been executed against MySQL 8.0** and `screenshots/` does not yet contain Workbench captures.
+- **MySQL Validation:** The project SQL scripts were executed in MySQL Workbench against MySQL Community Server 8.0.46. The database contains the expected 4 tables and 279 inserted records. Screenshots of the database tables and analytical query results are included in `screenshots/`.
