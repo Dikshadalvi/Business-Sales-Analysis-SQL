@@ -1,0 +1,27 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# VS Code (ignore local user settings, keep workspace clean)
+.vscode/*
+!.vscode/extensions.json
+
+# Logs & Temporary SQL/Export Outputs
+*.log
+*.tmp
+*.bak
+*.dump
+
+# Local Credentials / Env
+.env
+*.cnf
+my.cnf
+
+# Python / Scratch Artifacts
+__pycache__/
+*.pyc
+.venv/
